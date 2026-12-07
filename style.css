@@ -1,0 +1,215 @@
+
+/* GENERAL STYLING */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background-color: #E9E0D1;
+    color: #292722;
+    font-family: Georgia, serif;
+}
+
+/* HEADER */
+
+header {
+    padding: 25px;
+    border-bottom: 1px solid #B9A58D;
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+/* HOMEPAGE */
+
+.homepage {
+    min-height: 75vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 40px 20px;
+}
+
+h1 {
+    font-size: clamp(35px, 6vw, 75px);
+    font-weight: normal;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    font-style: italic;
+    color: #716451;
+}
+
+/* FLOWER */
+
+.flower-container {
+    margin: 35px;
+    cursor: pointer;
+}
+
+#flower {
+    width: 190px;
+    transition: transform 0.6s ease;
+}
+
+#flower:hover {
+    transform: scale(1.08);
+}
+
+/* INVITATION */
+
+.invitation {
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+/* NAVIGATION */
+
+nav {
+    display: flex;
+    justify-content: center;
+    gap: 35px;
+    padding: 25px;
+    border-top: 1px solid #B9A58D;
+}
+
+nav a {
+    color: #292722;
+    text-decoration: none;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+
+
+/* INTERACTIVE PHOTOGRAPHIC SPACE */
+
+.gallery-space {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    min-height: 650px;
+    overflow: hidden;
+    background: #E9E0D1;
+}
+
+.gallery-heading {
+    position: absolute;
+    top: 25px;
+    left: 30px;
+    z-index: 10;
+    color: #292722;
+}
+
+.gallery-heading a {
+    color: inherit;
+    text-decoration: none;
+    font-family: Georgia, serif;
+    font-size: 18px;
+}
+
+.gallery-heading p {
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+.floating-photo {
+    position: absolute;
+    width: 260px;
+    padding: 8px;
+    background: #F5F0E7;
+    box-shadow: 0 8px 25px rgba(0,0,0,.15);
+    cursor: grab;
+    user-select: none;
+    touch-action: none;
+}
+
+.floating-photo img {
+    display: block;
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    pointer-events: none;
+}
+
+.floating-photo span {
+    display: block;
+    padding: 9px 2px 3px;
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.floating-photo:active {
+    cursor: grabbing;
+}
+
+.photo-one {
+    top: 18%;
+    left: 12%;
+    transform: rotate(-5deg);
+}
+
+.photo-two {
+    top: 22%;
+    left: 55%;
+    transform: rotate(4deg);
+}
+
+.photo-three {
+    top: 57%;
+    left: 30%;
+    transform: rotate(3deg);
+}
+
+.photo-four {
+    top: 53%;
+    left: 70%;
+    transform: rotate(-4deg);
+}
+
+/* ENLARGED PHOTOGRAPH */
+
+.photo-enlarged {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: rgba(20, 19, 17, .96);
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.photo-enlarged.active {
+    display: flex;
+}
+
+.photo-enlarged img {
+    max-width: 90%;
+    max-height: 82vh;
+    object-fit: contain;
+}
+
+.photo-enlarged p {
+    color: #E9E0D1;
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin-top: 20px;
+}
+
+@media (max-width: 650px) {
+    .floating-photo {
+        width: 180px;
+    }
+
+    .floating-photo img {
+        height: 155px;
+    }
+}
+
