@@ -49,3 +49,54 @@ photos.forEach(photo => {
     photo.addEventListener("pointercancel", stopDragging);
 
 });
+
+// SAVE PHOTO POSITIONS
+
+const galleryPhotos = document.querySelectorAll(
+    ".gallery-space .floating-photo"
+);
+
+const storageKey = "photographyGalleryPositions";
+
+// Restore saved positions when the page loads
+function restorePhotoPositions() {
+    const savedPositions = JSON.parse(
+        localStorage.getItem(storageKey) || "{}"
+    );
+
+    galleryPhotos.forEach(photo => {
+        const photoID = photo.className;
+        const saved = savedPositions[photoID];
+
+        if (saved) {
+            photo.style.left = saved.left;
+            photo.style.top = saved.top;
+        }
+    });
+}
+
+// Save current positions
+function savePhotoPositions() {
+    const positions = {};
+
+    galleryPhotos.forEach(photo => {
+        positions[photo.className] = {
+            left: photo.style.left,
+            top: photo.style.top
+        };
+    });
+
+    localStorage.setItem(
+        storageKey,
+        JSON.stringify(positions)
+    );
+}
+
+// Save whenever you finish dragging a photo
+galleryPhotos.forEach(photo => {
+    photo.addEventListener("pointerup", savePhotoPositions);
+    photo.addEventListener("pointercancel", savePhotoPositions);
+});
+
+// Restore positions immediately
+restorePhotoPositions();
